@@ -3,13 +3,25 @@
 Data Visualization semester project by Daniyal Asghar (53731) and Daniyal Saeed (53937),
 BS Data Science, Riphah International University, Islamabad.
 
-End-to-end pipeline: multi-source ingestion (CSV/JSON/SQLite) -> Bronze -> Silver -> Gold
-medallion transformation -> Star Schema warehouse -> interactive Plotly dashboard.
+End-to-end pipeline on the real course datasets: multi-source ingestion (CSV/JSON/SQLite)
+-> Bronze -> Silver -> Gold transformation -> Star Schema warehouse -> interactive
+Plotly/Streamlit dashboard.
 
-Headline results: revenue PKR 55,263,129, profit margin 27.43%, 2,965 orders,
-top category Electronics (52.52%), top region Punjab (37.9%), best month March 2025.
+Revenue = `sales_amount = quantity × unit_price × (1 − discount_rate)`; the course fact
+table has no cost column, so only revenue-side measures are shown.
+
+Headline results: revenue $441,304.84 from 3,000 orders and 9,133 units, average order
+value $147.10 (2023-01-01 to 2024-03-31); top category Accessories ($135,883.00, 30.79%);
+top product Sunglasses ($86,262.00); top region Northeast ($97,853.74, 22.17%);
+best month 2023-03 ($36,541.88).
+
+This bundle is self-contained: `streamlit_app.py` reads the Gold-layer CSVs in `output/`
+(`gold_fact_sales_enriched.csv`, `gold_monthly_summary.csv`, `gold_category_summary.csv`,
+`gold_region_summary.csv`, `gold_top_products.csv`). Category and region filters in the
+sidebar filter the enriched Gold fact table; KPIs (revenue, orders, average order value,
+units) and all four charts update accordingly.
 
 Run locally: `pip install -r requirements.txt` then `streamlit run streamlit_app.py`.
 
-Note: course datasets were not available at build time, so the demo uses a seed-42
-generated dataset modelled on the lab manual schema, as documented in the project report.
+Live app: https://retail-analytics-pipeline.streamlit.app/
+GitHub repo: https://github.com/chdaniyalasghar/retail-analytics-pipeline
