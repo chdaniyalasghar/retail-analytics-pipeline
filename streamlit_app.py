@@ -35,8 +35,8 @@ products_all = load("gold_top_products.csv")
 
 st.title("Retail Analytics Pipeline")
 st.caption(
-    "Data Visualization semester project - Daniyal Asghar (53731) & "
-    "Daniyal Saeed (53937), BS Data Science, Riphah International University, "
+    "Data Visualization semester project - Daniyal Asghar (53731), "
+    "BS Data Science, Riphah International University, "
     "Islamabad. Built on the real course dataset (fact_sales + dim_date / "
     "dim_product / dim_customer / dim_region, 2023-01-01 to 2024-03-31) with a "
     "Bronze -> Silver -> Gold pipeline and a Star Schema warehouse. "

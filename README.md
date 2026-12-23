@@ -1,6 +1,6 @@
 # Retail Analytics Pipeline — Streamlit Dashboard
 
-Data Visualization semester project by Daniyal Asghar (53731) and Daniyal Saeed (53937),
+Data Visualization semester project by Daniyal Asghar (53731),
 BS Data Science, Riphah International University, Islamabad.
 
 End-to-end pipeline on the real course datasets: multi-source ingestion (CSV/JSON/SQLite)
